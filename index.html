@@ -9,7 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="./ittai_rubinstein_files/style.css">
+    <link rel="stylesheet" href="./assets/style.css">
 
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -61,6 +61,10 @@
     </script>
 </head>
 
+<link rel="stylesheet" href="./assets/toggle.css">
+<script src="./assets/toggleText.js" defer></script>
+
+
 <body>
 
     <!-- Google Tag Manager (noscript) -->
@@ -71,112 +75,233 @@
     <div class="header-container">
       <header>
         <h1><a href="https://ittairubinstein.bitbucket.io/">Ittai Rubinstein</a></h1>
-        <img src="./ittai_rubinstein_files/ittai.png" alt="Logo">
+        <img src="./assets/ittai.png" alt="Logo">
         <center>
           <p>Email: <a href="mailto:ittai.rubinstein@gmail.com">ittai.rubinstein@gmail.com</a></p>
-          <p><a href="https://github.com/ittai-rubinstein">Github</a> |
-             <a href="https://scholar.google.com/citations?user=SYsAxY0AAAAJ&hl=en">Google Scholar</a> |
-             <a href="https://www.linkedin.com/in/ittai-rubinstein-5017b0210/">LinkedIn</a>
+          <p><a href="https://github.com/ittai-rubinstein" target="_blank" rel="noopener noreferrer">Github</a> |
+             <a href="https://scholar.google.com/citations?user=SYsAxY0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> |
+             <a href="https://www.linkedin.com/in/ittai-rubinstein-5017b0210/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </p>
         </center>
       </header>
     </div>
     <div class="wrapper">
-        <h2 id="about">About</h2>
+        <!-- <h1 id="about">About</h1> -->
             <p>Hi!</p>
 
-            <p>My name is Ittai Rubinstein, and I am a second-year PhD student at MIT, where I am fortunate to be advised by <a href="https://www.samuelbhopkins.com/">Sam Hopkins</a> and <a href="https://people.csail.mit.edu/costis/">Constantinos Daskalakis</a>.</p>
+            <p>I am a third-year PhD student at MIT advised by <a href="https://www.samuelbhopkins.com/" target="_blank" rel="noopener noreferrer">Sam Hopkins</a> and supported by the <a href="https://engineering.mit.edu/students/graduate-student-fellowships/mathworks-fellows/" target="_blank" rel="noopener noreferrer"> Mathworks EECS Fellowship</a>.</p>
 
 
             <p>
-                I am interested in anything related to algorithms!<br>
-                Currently, my main focus is on data attribution and robust machine learning.
+                I like all algorithms, but recently my main focus is on <a href="#data_attribution">data attribution and robust machine learning</a>.
             </p>
 
-            <!-- <p>
-                I am interested in anything related to algorithms. Currently my main focus is on data attribution and robust machine learning.<br>
-                In the past, I have worked on a wide variety of topics, including quantum algorithms, error correcting codes, signal processing and percolation theory.
-            </p> -->
 
         <h2 id="bio">Short Bio</h2>
 
 
-            <p>Before coming to MIT, I worked in <a href="https://www.qedma.com/">Qedma</a>, where I led a wonderful research team working on quantum error mitigation. 
-            Before joining Qedma, I earned my master's degree in computer science from Tel Aviv University, where I was advised by Muli Safra. 
-            Prior to that, I completed my undergraduate studies in mathematics, physics, and computer science at the Technion.</p>
+            <p>Before coming to MIT, I worked at <a href="https://www.qedma.com/"  target="_blank" rel="noopener noreferrer">Qedma</a>, where I led an amazing team of researchers working on <a href="#QESEM_paper">quantum error suppresion and mitigation</a>. 
+            Before that, I earned my master's degree in computer science from Tel Aviv University, where I was advised by Muli Safra. 
+            Before that, I completed my undergraduate studies in mathematics, physics, and computer science at the Technion.</p>
 
 
         <!-- <p>&nbsp;</p> -->
 
-        <h2 id="select_papers">Select Papers</h2>
+        <h2 id="select_papers">Select Projects <a href="#publications"> (All Papers)</a></h2>
 
-        <p>
-          My favorite projects are the ones where we get to go all the way from a difficult mathematical question, through interesting algorithm design, to practical optimizations and adapting to real-world data.
-        </p>
+       <!--  <p>
+          I like working on projects that combine a non-trivial algorithmic aspect with a real world application against which the algorithm is ultimately judged. Here are a few things I worked on recently:
+        </p> -->
 
-        <h3 id="robustness_auditing">Robustness Auditing for Linear Regression</h3>
-        <p>
-          Throughout my first year at MIT, I got to work on a really cool project of this format with Sam Hopkins.<br>
-          <b>TLDR:</b><br>
-          Economists use linear regressions to quantify the correlation between a label and a specific feature controlled for some other features (e.g., to find the correlation between cash stimulus and spending habits controlled for head of household sex/age <a href="https://are.berkeley.edu/courses/ARE251/fall2011/Papers/angelucci-degiorgio09.pdf">[1]</a>).<br>
-          Many papers of this format are <i>brittle</i>, meaning that removing a small number of samples, <i>often fewer than 0.5%</i>, is enough to flip the sign of the regression <a href="https://arxiv.org/abs/2011.14999">[2]</a>.<br>
-          We provide the first algorithm that produces non-trivial robustness guarantees on regressions of dimension ≥ 4 in practice, and ran it on several econometrics datasets with tens of thousands of samples and hundreds of dimensions.<br>
-          <a href="https://arxiv.org/abs/2410.07916">Read the full paper on arXiv</a>
-        </p>
+        <section class="pub">
+          <h3 id="data_attribution">Data Attribution and Robustness Auditing</h3>
+          <div class="pub-content">
 
-        <h3 id="bdc_capacity">Estimating the Capacity of Asynchronous Channels</h3>
-        <p>
-          Near the end of my master's degree, I worked on another very interesting project with <a href="https://ronicon.bitbucket.io/">Roni Con</a>.<br>
-          <b>TLDR:</b><br>
-          Asynchronous channels are channels where the channel noise can change the lengths of parts of the input string (e.g., some of the input bits may be deleted or duplicated), causing many of the conventional tools of information and coding theory to break down, thereby introducing additional complexity and challenges.<br>
-          Perhaps the most studied type of synchronization channel is the binary deletion channel where each bit of the input is deleted i.i.d. with some fixed probability <i>d</i>. A recent series of works by Con and Shpilka, Tal et al., Pernice et al., and myself ([<a href="https://arxiv.org/abs/1909.10177">1</a>], [<a href="https://arxiv.org/abs/1904.13385">2</a>], [<a href="https://arxiv.org/abs/2201.12746">3</a>], [<a href="https://arxiv.org/abs/2111.00261">4</a>]) shows that we can construct efficiently decodable, capacity-achieving error-correcting codes for this channel. This motivates the question of estimating the capacities of such channels.<br>
-          The best previously known upper bounds on the capacity of this channel were generated by Rahmati and Duman <a href="https://ieeexplore.ieee.org/document/6949683">[5]</a>, who used the results of running the <i>Blahut-Arimoto Algorithm</i> (BAA - an algorithm for estimating the capacity of synchronous channels) on a series of auxiliary channels with exponentially large alphabets. Running the BAA on these channels is computationally difficult, but we designed a more efficient version of this algorithm (and do a lot of low-level optimization), allowing us to compute better upper bounds on the capacity of the deletion channel.<br>
-          For the lower bounds, we built on the work of Mitzenmacher and Drinea <a href="https://ieeexplore.ieee.org/document/1705024">[6]</a>, who show how to convert certain candidate distributions into lower bounds on the capacity of the deletion channel. We adapted the BAA to design better candidate distributions for this construction, resulting in improved lower bounds on the capacity of the binary deletion channel.<br>
-          <a href="https://arxiv.org/abs/2305.07156">Read the full paper on arXiv</a>
-        </p>
+          <!-- Intro always visible -->
+          <p>
+            Data attribution models are methods of predicting how a given model would change if samples were added to / removed from its training corpus. Working with <a href="https://www.samuelbhopkins.com/" target="_blank" rel="noopener noreferrer">Sam Hopkins</a>, my goal has been to answer the question:<br>
+            <div style="text-align: center;">
+              <i>How accurate are the different data attribution methods and how can their accuracy be improved?</i>
+            </div>
+          </p>
+
+            <!-- Paper 1 -->
+            <h4 class="paper-heading">
+              ▶ Robustness Auditing for Linear Regression 
+              <span class="toggle-wrapper">
+                <a id="paper1_acre-toggleButton"
+                   href="#"
+                   class="toggle-link"
+                   onclick="return toggleText('paper1_acre')">Show More</a>
+              </span>
+            </h4>
+
+            <div id="paper1_acre-textArea"></div>
+
+            <template id="paper1_acre-full">
+              <div class="pub-content">
+                In our first project, Sam and I focused on the simple case of Ordinary Least Squares (OLS) regressions.<br>
+                One common tool for data attribution is
+                <a href="https://arxiv.org/abs/1806.00550" target="_blank" rel="noopener noreferrer">Influence Functions</a> (IF) data attribution. 
+                In our paper, we introduced an algorithm for bounding their approximation error for OLS. An immediate application of this algorithm is for "auditing" the robustness of linear regressions to sample removals:<br>  
+                Statisticians often use linear regressions to measure correlations while controlling for confounding factors 
+                (e.g., <a href="https://www.jstor.org/stable/23566512" target="_blank" rel="noopener noreferrer">to reduce variance when estimating an average treatment effect</a>), 
+                but <a href="https://arxiv.org/abs/2011.14999" target="_blank" rel="noopener noreferrer">Broderick et al.</a> showed that the results of many studies of this form are sensitive to small changes in the dataset.<br>
+                By bounding the estimation error of influence functions, we were able to provide the first "good" tool for certifying robustness — i.e., you give us a regression and we certify something like "someone would need to drop at least <i>k</i> samples to flip your main result". 
+                Before our paper, in many cases, the best known method was a brute-force enumeration over all <i>n</i> choose <i>k</i> possible drop sets!<br>
+                However, the bigger picture is that this same method is also useful for bounding the error of influence functions on more complex models...
+                <p></p> 
+            </div>
+            </template>
+
+
+            <!-- Paper 2 -->
+            <h4 class="paper-heading">
+              ▶ Rescaled Influence Functions
+              <span class="toggle-wrapper"> <a id="paper2_rif-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('paper2_rif')">Show More</a> </span>
+            </h4>
+
+            <div id="paper2_rif-textArea"></div>
+
+            <template id="paper2_rif-full">
+              <div class="pub-content">
+                Now that Sam and I had a tool for bounding the approximation error of influence functions for OLS, 
+                a natural next step was to try to extend these methods to slightly more complex models like logistic regressions, 
+                but here we hit a snag: <a href="https://arxiv.org/abs/1905.13289" target="_blank" rel="noopener noreferrer">Koh et al.</a> 
+                had already shown that while influence functions correlate with removal effects, they often severely underestimate them. 
+                If influence functions don't approximate the removal effects, then how can we hope to get an informative bound on their estimation error?<br>
+                We showed empirically that a simple leverage rescaling significantly increases the accuracy of influence functions for 
+                high-dimensional logistic regressions while maintaining the same additive structure and with only a negligible computational overhead.
+              </div>
+            </template>
+
+            <!-- Paper 3 -->
+            <h4 class="paper-heading">
+              ▶ An Analysis of NS Data Attribution (Work in Progress)
+              <span class="toggle-wrapper"> <a id="paper3_newton-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('paper3_newton')">Show More</a> </span>
+            </h4>
+
+            <div id="paper3_newton-textArea"></div>
+
+            <template id="paper3_newton-full">
+              <div class="pub-content">
+                Another empirical observation in <a href="https://arxiv.org/abs/1905.13289" target="_blank" rel="noopener noreferrer">Koh et al.</a>'s paper 
+                is that the "Newton Step" (NS) data attribution (an approximation that uses an NS update to estimate the effect of removing a sample) 
+                often works much better than influence functions. We replicated this result in our RIF paper, and were even able to produce informative 
+                bounds on the difference between our RIF estimate and the NS. <br>
+                The key problem here is that while we know empirically that NS data attribution works well and that bounding the difference between the 
+                IF/RIF and NS estimates is relatively easy, we do not know of any "good" theoretical guarantees for the accuracy of the NS method itself.<br>
+                Concretely, if we take existing analyses and plug in the ground-truth values of their parameters, the resulting bounds are vacuous. 
+                This happens because most analyses rely on a strong convexity assumption, which does not hold for typical logistic regressions.<br>
+                In this work in progress (which has been two weeks away from completion for about 9 months now) we introduce a new analytic tool 
+                that allows us to bound the estimation error of the NS data attribution (and by extension the estimation errors of IF and RIF), 
+                without this strong convexity assumption, yielding much more informative bounds than were previously known. 
+              </div>
+            </template>
+          </div>
+
+        <!-- <h3 id="qesem">Quantum Error Suppression and Error Mitigation (QESEM)</h3>
+          <div id="qesem-textArea"></div>
+          <a id="qesem-toggleButton"
+             class="toggle-link"
+             href="#"
+             onclick="return toggleText('qesem')">
+            See More
+          </a>
+          <template id="qesem-full">
+          </template>
+        </section> -->
+
+        <!-- Asynchronous Channels -->
+        <section class="pub">
+          <h3 id="bdc_capacity">Error Correcting Codes for Asynchronous Channels</h3>
+          <div class="pub-content">
+
+            Asynchronous channels are channels where the errors affect not only the content of your messages but also their position. These channels come up in many natural settings from internet packets to genomes, and they present a unique challenge, since many classical analyses of error correction fail on them.
+
+            Towards the end of my master's degree, <a href="https://ronicon.bitbucket.io/" target="_blank" rel="noopener noreferrer">Roni Con</a> and I researched higher rate codes for these channels:
+
+            <div id="bdc_capacity-textArea"></div>
+
+            <a id="bdc_capacity-toggleButton"
+               class="toggle-link"
+               href="#"
+               onclick="return toggleText('bdc_capacity')">
+              Show More
+            </a>
+
+            <template id="bdc_capacity-full">
+              <p>
+                Perhaps the most studied type of synchronization channel is the binary deletion channel where each bit of the input is deleted i.i.d. with some fixed probability <i>d</i>. A recent series of works by Con and Shpilka, Tal et al., Pernice et al., and myself ([<a href="https://arxiv.org/abs/1909.10177" target="_blank" rel="noopener noreferrer">1</a>], [<a href="https://arxiv.org/abs/1904.13385" target="_blank" rel="noopener noreferrer">2</a>], [<a href="https://arxiv.org/abs/2201.12746" target="_blank" rel="noopener noreferrer">3</a>], [<a href="https://arxiv.org/abs/2111.00261" target="_blank" rel="noopener noreferrer">4</a>]) shows that we can construct efficiently decodable, capacity-achieving error-correcting codes for this channel. This motivates the question of estimating the capacities of such channels.<br>
+                The best previously known upper bounds on the capacity of this channel were generated by Rahmati and Duman <a href="https://ieeexplore.ieee.org/document/6949683" target="_blank" rel="noopener noreferrer">[5]</a>, who used the results of running the <i>Blahut-Arimoto Algorithm</i> (BAA - an algorithm for estimating the capacity of synchronous channels) on a series of auxiliary channels with exponentially large alphabets. Running the BAA on these channels is computationally difficult, but we designed a more efficient version of this algorithm (and do a lot of low-level optimization), allowing us to compute better upper bounds on the capacity of the deletion channel.<br>
+                For the lower bounds, we built on the work of Mitzenmacher and Drinea <a href="https://ieeexplore.ieee.org/document/1705024" target="_blank" rel="noopener noreferrer">[6]</a>, who show how to convert certain candidate distributions into lower bounds on the capacity of the deletion channel. We adapted the BAA to design better candidate distributions for this construction, resulting in improved lower bounds on the capacity of the binary deletion channel.<br>
+                <a href="https://arxiv.org/abs/2305.07156" target="_blank" rel="noopener noreferrer">Read the full paper on arXiv</a>
+              </p>
+            </template>
+          </div>
+        </section>
+       
+
 
         <h2 id="publications">Publications & Preprints</h2>
 
-            <p><strong>Robustness Auditing for Linear Regression: To Singularity and Beyond</strong><br>
+            <p id="QESEM_paper"><strong>Reliable high-accuracy error mitigation for utility-scale quantum circuits</strong><br>
+            Dorit Aharonov, Ori Alberton, Itai Arad, Yosi Atia, Eyal Bairey, Matan Ben Dov, Asaf Berkovitch, Zvika Brakerski, Itsik Cohen, Eran Fuchs, Omri Golan, Or Golan, Barak D. Gur, Ilya Gurwich, Avieli Haber, Rotem Haber, Dorri Halbertal, Yaron Itkin, Barak A. Katzir, Oded Kenneth, Shlomi Kotler, Roei Levi, Eyal Leviatan, Yotam Y. Lifshitz, Adi Ludmer, Shlomi Matityahu, Ron Aharon Melcer, Adiel Meyer, Omrie Ovdat, Aviad Panahi, Gil Ron, <b>Ittai Rubinstein</b>, Gili Schul, Tali Shnaider, Maor Shutman, Asif Sinay, Tasneem Watad, Assaf Zubida, Netanel H. Lindner
+            preprint<br>
+            <a href="https://arxiv.org/abs/2508.10997" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://thequantuminsider.com/2024/09/16/qedma-next-generation-quantum-error-mitigation-software-available-as-an-ibm-qiskit-function/" target="_blank" rel="noopener noreferrer">[media]</a></p>
+
+
+            <p id="RIF_paper"><strong>Rescaled Influence Functions: Accurate Data Attribution in High Dimension</strong><br>
             <b>Ittai Rubinstein</b>, Sam Hopkins<br>
-            To appear in ICLR 2025<br>
-            <a href="https://arxiv.org/abs/2410.07916">[arxiv]</a> | <a href="https://github.com/ittai-rubinstein/ols_robustness">[github]</a></p>
+            preprint<br>
+            <a href="https://arxiv.org/abs/2506.06656" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://github.com/ittai-rubinstein/rescaled-influence-functions" target="_blank" rel="noopener noreferrer">[github]</a></p>
+
+            <p id="ACRE_paper"><strong>Robustness Auditing for Linear Regression: To Singularity and Beyond</strong><br>
+            <b>Ittai Rubinstein</b>, Sam Hopkins<br>
+            ICLR 2025<br>
+            <a href="https://arxiv.org/abs/2410.07916" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://github.com/ittai-rubinstein/ols_robustness" target="_blank" rel="noopener noreferrer">[github]</a></p>
 
             <p><strong>The Quasi-Probability Method and Applications for Trace Reconstruction</strong><br>
             <b>Ittai Rubinstein</b><br>
             SOSA 2025<br>
-            <a href="https://arxiv.org/abs/2410.11980">[arxiv]</a></p>
+            <a href="https://arxiv.org/abs/2410.11980" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Improved Upper and Lower Bounds on the Capacity of the Binary Deletion Channel</strong><br>
             <b>Ittai Rubinstein</b>, Roni Con<br> 
             ISIT 2023<br>
-            <a href="https://arxiv.org/abs/2305.07156">[arxiv]</a>
+            <a href="https://arxiv.org/abs/2305.07156" target="_blank" rel="noopener noreferrer">[arxiv]</a>
 
 
             <p><strong>Average-Case to (shifted) Worst-Case Reduction for the Trace Reconstruction Problem</strong><br>
             <b>Ittai Rubinstein</b><br>
             ICALP 2023<br>
-            <a href="https://arxiv.org/abs/2207.11489">[arxiv]</a></p>
+            <a href="https://arxiv.org/abs/2207.11489" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Explicit and Efficient Construction of (nearly) Optimal Rate Codes for the Binary Deletion Channel and the Poisson Repeat Channel</strong><br>
             <b>Ittai Rubinstein</b><br>
             ICALP 2022<br>
-            <a href="https://arxiv.org/abs/2111.00261">[arxiv]</a></p>
+            <a href="https://arxiv.org/abs/2111.00261" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Multivariate Generating Functions for Information Spread on Multi-Type Random Graphs</strong><br>
             Yaron Oz, <b>Ittai Rubinstein</b>, Muli Safra<br>
-            Journal of Statistical Mechanics 2022<br>
-            <a href="https://arxiv.org/abs/2106.12057">[arxiv]</a></p>
+            JSTAT 2022<br>
+            <a href="https://arxiv.org/abs/2106.12057" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Heterogeneity and Superspreading Effect on Herd Immunity</strong><br>
             Yaron Oz, <b>Ittai Rubinstein</b>, Muli Safra<br>
-            Journal of Statistical Mechanics 2021<br>
-            <a href="https://arxiv.org/abs/2009.01923">[arxiv]</a></p>
+            JSTAT 2021<br>
+            <a href="https://arxiv.org/abs/2009.01923" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Superspreaders and High Variance Infectious Diseases</strong><br>
             Yaron Oz, <b>Ittai Rubinstein</b>, Muli Safra<br>
-            Journal of Statistical Mechanics 2021<br>
-            <a href="https://arxiv.org/abs/2008.07352">[arxiv]</a></p>
+            JSTAT 2021<br>
+            <a href="https://arxiv.org/abs/2008.07352" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p><strong>Deep Learning Reconstruction of Ultrashort Pulses from 2D Spatial Intensity Patterns Recorded by an All-in-Line System in a Single-Shot</strong><br>
             Ron Ziv, Alex Dikopoltsev, Tom Zahavy, <b>Ittai Rubinstein</b>, Pavel Sidorenko, Oren Cohen, Mordechai Segev<br>
@@ -186,6 +311,7 @@
         <h2 id="awards">Honors and Awards</h2>
 
         <ul>
+          <li>Mathworks EECS Fellowship 2025. </li>
           <li>Graduated summa cum laude and tied for top of my class at Tel Aviv University.</li>
           <li>Graduated summa cum laude from the Technion.</li>
           <li>Silver Medal, International Physics Olympiad.</li>
