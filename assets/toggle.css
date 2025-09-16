@@ -1,12 +1,14 @@
-.toggle-link {
+/*.toggle-link {
   display: inline-block;
   margin-top: .35rem;
   text-decoration: underline;
   cursor: pointer;
-  color: inherit;         /* uses your site’s text color */
+  color: inherit;          uses your site’s text color 
 }
 .toggle-link:focus-visible { outline: 2px solid #999; outline-offset: 2px; }
 .pub {
   margin: 1rem 0;
   width: 100%;            
 }
+*/
+

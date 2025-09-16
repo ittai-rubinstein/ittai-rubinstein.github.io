@@ -127,13 +127,14 @@
 
             <!-- Paper 1 -->
             <h4 class="paper-heading">
-              ▶ Robustness Auditing for Linear Regression 
-              <span class="toggle-wrapper">
-                <a id="paper1_acre-toggleButton"
-                   href="#"
-                   class="toggle-link"
-                   onclick="return toggleText('paper1_acre')">Show More</a>
-              </span>
+              <a id="paper1_acre-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('paper1_acre')"
+                 opentext="▼ Robustness Auditing for Linear Regression"
+                 closedtext="▶ Robustness Auditing for Linear Regression">
+                 <span class="toggle-label">▶ Robustness Auditing for Linear Regression</span>
+              </a>
             </h4>
 
             <div id="paper1_acre-textArea"></div>
@@ -157,12 +158,16 @@
 
             <!-- Paper 2 -->
             <h4 class="paper-heading">
-              ▶ Rescaled Influence Functions
-              <span class="toggle-wrapper"> <a id="paper2_rif-toggleButton"
+              <a id="paper2_rif-toggleButton"
                  href="#"
                  class="toggle-link"
-                 onclick="return toggleText('paper2_rif')">Show More</a> </span>
+                 onclick="return toggleText('paper2_rif')"
+                 opentext="▼ Rescaled Influence Functions"
+                 closedtext="▶ Rescaled Influence Functions">
+                 <span class="toggle-label">▶ Rescaled Influence Functions</span>
+              </a>
             </h4>
+
 
             <div id="paper2_rif-textArea"></div>
 
@@ -180,12 +185,16 @@
 
             <!-- Paper 3 -->
             <h4 class="paper-heading">
-              ▶ An Analysis of NS Data Attribution (Work in Progress)
-              <span class="toggle-wrapper"> <a id="paper3_newton-toggleButton"
+              <a id="paper3_newton-toggleButton"
                  href="#"
                  class="toggle-link"
-                 onclick="return toggleText('paper3_newton')">Show More</a> </span>
+                 onclick="return toggleText('paper3_newton')"
+                 opentext="▼ An Analysis of NS Data Attribution (Work in Progress)"
+                 closedtext="▶ An Analysis of NS Data Attribution (Work in Progress)">
+                 <span class="toggle-label">▶ An Analysis of NS Data Attribution (Work in Progress)</span>
+              </a>
             </h4>
+
 
             <div id="paper3_newton-textArea"></div>
 
@@ -225,10 +234,7 @@
 
             Asynchronous channels are channels where the errors affect not only the content of your messages but also their position. These channels come up in many natural settings from internet packets to genomes, and they present a unique challenge, since many classical analyses of error correction fail on them.
 
-            Towards the end of my master's degree, <a href="https://ronicon.bitbucket.io/" target="_blank" rel="noopener noreferrer">Roni Con</a> and I researched higher rate codes for these channels:
-
-            <div id="bdc_capacity-textArea"></div>
-
+            Towards the end of my master's degree, <a href="https://ronicon.bitbucket.io/" target="_blank" rel="noopener noreferrer">Roni Con</a> and I researched higher rate codes for these channels:<br>
             <a id="bdc_capacity-toggleButton"
                class="toggle-link"
                href="#"
@@ -236,6 +242,7 @@
               Show More
             </a>
 
+            <div id="bdc_capacity-textArea"></div>
             <template id="bdc_capacity-full">
               <p>
                 Perhaps the most studied type of synchronization channel is the binary deletion channel where each bit of the input is deleted i.i.d. with some fixed probability <i>d</i>. A recent series of works by Con and Shpilka, Tal et al., Pernice et al., and myself ([<a href="https://arxiv.org/abs/1909.10177" target="_blank" rel="noopener noreferrer">1</a>], [<a href="https://arxiv.org/abs/1904.13385" target="_blank" rel="noopener noreferrer">2</a>], [<a href="https://arxiv.org/abs/2201.12746" target="_blank" rel="noopener noreferrer">3</a>], [<a href="https://arxiv.org/abs/2111.00261" target="_blank" rel="noopener noreferrer">4</a>]) shows that we can construct efficiently decodable, capacity-achieving error-correcting codes for this channel. This motivates the question of estimating the capacities of such channels.<br>
