@@ -207,7 +207,7 @@
 
                 <img src="assets/differential-privacy.svg" alt="Illustration of differential privacy: changing one person's data changes the dataset, while the resulting output distributions remain close" class="project-figure">
 
-                <p>Intuitively, this definition of privacy tells us if a mechanism <i>ℳ</i> is <i>(ε,δ)</i>-private, then that roughly means that with probability <i>1−δ</i>, <i>ℳ</i> reveals at most <i>&approx; &epsilon;</i> bits of information about any individual training point. If our learning algorithm is robust — if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample. In fact, this relationship cuts both ways and robustness is also a requisite for privacy.</p>
+                <p>Roughly speaking, a mechanism <i>ℳ</i> is <i>(ε,δ)</i>-private, if with probability <i>1−δ</i>, <i>ℳ</i> reveals at most <i>&epsilon;</i> bits of information about any individual training point. If our learning algorithm is robust — if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample. In fact, this relationship cuts both ways and robustness is also a requisite for privacy.</p>
 
                 <div class="problem-statement">
                   <p><strong>Informal:</strong> A mechanism <i>𝒨</i> is <i>(ε,δ)</i>-private <i>⇒</i> <i>𝒨</i> is robust to <i>k ≈ log(δ<sup>−1</sup>) / ε</i> adversarial sample changes.</p>
