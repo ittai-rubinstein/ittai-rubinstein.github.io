@@ -49,7 +49,7 @@
       "url": "https://ittairubinstein.bitbucket.io/",
       "sameAs": [
         "https://www.linkedin.com/in/ittai-rubinstein", 
-        "https://github.com/ittairubinstein",
+        "https://github.com/ittai-rubinstein",
         "https://ittairubinstein.wixsite.com/ittai-rubinstein"
       ],
       "jobTitle": "Researcher",
@@ -59,10 +59,11 @@
       }
     }
     </script>
+    <script src="./assets/toggleText.js" defer></script>
 </head>
 
-<link rel="stylesheet" href="./assets/toggle.css">
-<script src="./assets/toggleText.js" defer></script>
+
+
 
 
 <body>
@@ -75,10 +76,10 @@
     <div class="header-container">
       <header>
         <h1><a href="https://ittairubinstein.bitbucket.io/">Ittai Rubinstein</a></h1>
-        <img src="./assets/ittai.png" alt="Logo">
+        <img src="./assets/ittai.webp" alt="Portrait of Ittai Rubinstein">
         <center>
           <p>Email: <a href="mailto:ittai.rubinstein@gmail.com">ittai.rubinstein@gmail.com</a></p>
-          <p><a href="https://github.com/ittai-rubinstein" target="_blank" rel="noopener noreferrer">Github</a> |
+          <p><a href="https://github.com/ittai-rubinstein" target="_blank" rel="noopener noreferrer">GitHub</a> |
              <a href="https://scholar.google.com/citations?user=SYsAxY0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> |
              <a href="https://www.linkedin.com/in/ittai-rubinstein-5017b0210/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </p>
@@ -89,145 +90,180 @@
         <!-- <h1 id="about">About</h1> -->
             <p>Hi!</p>
 
-            <p>I am a third-year PhD student at MIT advised by <a href="https://www.samuelbhopkins.com/" target="_blank" rel="noopener noreferrer">Sam Hopkins</a> and supported by the <a href="https://engineering.mit.edu/students/graduate-student-fellowships/mathworks-fellows/" target="_blank" rel="noopener noreferrer"> Mathworks EECS Fellowship</a>.</p>
+            <p>I am a fourth-year PhD student at MIT advised by <a href="https://www.samuelbhopkins.com/" target="_blank" rel="noopener noreferrer">Sam Hopkins</a> and supported by the <a href="https://engineering.mit.edu/students/graduate-student-fellowships/mathworks-fellows/" target="_blank" rel="noopener noreferrer"> MathWorks EECS Fellowship</a>.</p>
 
+            <p>I study how training data affects a model’s behavior, with a focus on data attribution, robust statistics, privacy, credit assignment, and machine unlearning.</p>
 
-            <p>
-                I like all algorithms, but recently my main focus is on <a href="#data_attribution">data attribution and robust machine learning</a>.
-            </p>
-
-
-        <h2 id="bio">Short Bio</h2>
-
-
-            <p>Before coming to MIT, I worked at <a href="https://www.qedma.com/"  target="_blank" rel="noopener noreferrer">Qedma</a>, where I led an amazing team of researchers working on <a href="#QESEM_paper">quantum error suppresion and mitigation</a>. 
-            Before that, I earned my master's degree in computer science from Tel Aviv University, where I was advised by Muli Safra. 
-            Before that, I completed my undergraduate studies in mathematics, physics, and computer science at the Technion.</p>
+            <p>Before MIT, I led a research team at <a href="https://www.qedma.com/" target="_blank" rel="noopener noreferrer">Qedma</a> working on quantum error mitigation. I received my master’s degree in computer science from Tel Aviv University, where I was advised by Muli Safra, and completed my undergraduate studies in mathematics, physics, and computer science at the Technion.</p>
 
 
         <!-- <p>&nbsp;</p> -->
 
-        <h2 id="select_papers">Select Projects <a href="#publications"> (All Papers)</a></h2>
+        <h2 id="select_papers">Select Projects <a href="#publications">(click here to view all publications)</a></h2>
 
        <!--  <p>
           I like working on projects that combine a non-trivial algorithmic aspect with a real world application against which the algorithm is ultimately judged. Here are a few things I worked on recently:
         </p> -->
 
         <section class="pub">
-          <h3 id="data_attribution">Data Attribution and Robustness Auditing</h3>
+          <h3 id="data_attribution">Data Attribution</h3>
           <div class="pub-content">
 
-          <!-- Intro always visible -->
-          <p>
-            Data attribution models are methods of predicting how a given model would change if samples were added to / removed from its training corpus. Working with <a href="https://www.samuelbhopkins.com/" target="_blank" rel="noopener noreferrer">Sam Hopkins</a>, my goal has been to answer the question:<br>
-            <div style="text-align: center;">
-              <i>How accurate are the different data attribution methods and how can their accuracy be improved?</i>
-            </div>
-          </p>
+            <p>Data attribution asks <em>how would this model’s behavior change if it were trained on a different training set?</em> It is used in a variety of applications including credit assignment, safety, and interpretability. Influence functions (IF) are efficient and additive, while single Newton steps (NS) are often much more accurate in practice (<a href="https://arxiv.org/abs/1905.13289" target="_blank" rel="noopener noreferrer">Koh, Ang, Teo, and Liang 2019</a>), which raises the questions:</p>
 
-            <!-- Paper 1 -->
+            <div class="question-box">
+              <ul>
+                <li><em>Why and when is NS more accurate than IF?</em></li>
+                <li><em>Can we get the best of both worlds: a data attribution method that combines the efficiency and structure of IF with the accuracy of NS?</em></li>
+              </ul>
+            </div>
+
             <h4 class="paper-heading">
-              <a id="paper1_acre-toggleButton"
-                 href="#"
-                 class="toggle-link"
-                 onclick="return toggleText('paper1_acre')"
-                 opentext="▼ Robustness Auditing for Linear Regression (ICLR 2025)"
-                 closedtext="▶ Robustness Auditing for Linear Regression (ICLR 2025)">
-                 <span class="toggle-label">▶ Robustness Auditing for Linear Regression (ICLR 2025)</span>
+              <a id="data_attribution_background-toggleButton" href="#" class="toggle-link" onclick="return toggleText('data_attribution_background')" opentext="▼ Background" closedtext="▶ Background">
+                <span class="toggle-label">▶ Background</span>
               </a>
             </h4>
-
-            <div id="paper1_acre-textArea"></div>
-
-            <template id="paper1_acre-full">
+            <div id="data_attribution_background-textArea"></div>
+            <template id="data_attribution_background-full">
               <div class="pub-content">
-                In our first project, Sam and I focused on the simple case of Ordinary Least Squares (OLS) regressions.<br>
-                One common tool for data attribution is
-                <a href="https://arxiv.org/abs/1806.00550" target="_blank" rel="noopener noreferrer">Influence Functions</a> (IF) data attribution. 
-                In our paper, we introduced an algorithm for bounding their approximation error for OLS. An immediate application of this algorithm is for "auditing" the robustness of linear regressions to sample removals:<br>  
-                Statisticians often use linear regressions to measure correlations while controlling for confounding factors 
-                (e.g., <a href="https://www.jstor.org/stable/23566512" target="_blank" rel="noopener noreferrer">to reduce variance when estimating an average treatment effect</a>), 
-                but <a href="https://arxiv.org/abs/2011.14999" target="_blank" rel="noopener noreferrer">Broderick et al.</a> showed that the results of many studies of this form are sensitive to small changes in the dataset.<br>
-                By bounding the estimation error of influence functions, we were able to provide the first "good" tool for certifying robustness — i.e., you give us a regression and we certify something like "someone would need to drop at least <i>k</i> samples to flip your main result". 
-                Before our paper, in many cases, the best known method was a brute-force enumeration over all <i>n</i> choose <i>k</i> possible drop sets!<br>
-                However, the bigger picture is that this same method is also useful for bounding the error of influence functions on more complex models...
-                <p></p> 
-            </div>
-            </template>
+                <img src="assets/predictive-data-attribution.gif" alt="Illustration of predictive data attribution from the ICML 2024 Data Attribution Tutorial" class="project-figure">
 
+                <div class="problem-statement">
+                  <p><strong>Problem Statement.</strong> Fix a data universe <i>𝒰</i> and training algorithm <i>θ</i>(·). Additionally, let <i>ℓ : 𝓜 → ℝ<sup>k</sup></i> be an arbitrary measurement function mapping models to real-valued vectors.</p>
+                  <p>The goal of a <i>predictive data attribution</i> method is to output a function <i>f̂</i> (called a <i>datamodel</i>) such that, for any possible training dataset <i>S ⊂ 𝒰</i>,</p>
+                  <div class="math-display"><i>f̂</i>(<i>S</i>) ≈ <i>ℓ</i>(<i>θ</i>(<i>S</i>)).</div>
+                  <p>We also want the datamodel <i>f̂</i>(<i>S</i>) to be much faster to compute than the training algorithm itself (so that <i>ℓ</i>(<i>θ</i>(·))</i> itself is not a valid predictive data attribution method).</p>
+                </div>
+                <p class="figure-credit">Source: the <a href="https://ml-data-tutorial.org/chapter-1" target="_blank" rel="noopener noreferrer">ICML 2024 Data Attribution Tutorial</a>.</p>
 
-            <!-- Paper 2 -->
-            <h4 class="paper-heading">
-              <a id="paper2_rif-toggleButton"
-                 href="#"
-                 class="toggle-link"
-                 onclick="return toggleText('paper2_rif')"
-                 opentext="▼ Rescaled Influence Functions (NeurIPS 2025)"
-                 closedtext="▶ Rescaled Influence Functions (NeurIPS 2025)">
-                 <span class="toggle-label">▶ Rescaled Influence Functions (NeurIPS 2025)</span>
-              </a>
-            </h4>
-
-
-            <div id="paper2_rif-textArea"></div>
-
-            <template id="paper2_rif-full">
-              <div class="pub-content">
-                Now that Sam and I had a tool for bounding the approximation error of influence functions for OLS, 
-                a natural next step was to try to extend these methods to slightly more complex models like logistic regressions, 
-                but here we hit a snag: <a href="https://arxiv.org/abs/1905.13289" target="_blank" rel="noopener noreferrer">Koh et al.</a> 
-                had already shown that while influence functions correlate with removal effects, they often severely underestimate them. 
-                If influence functions don't approximate the removal effects, then how can we hope to get an informative bound on their estimation error?<br>
-                We showed empirically that a simple leverage rescaling significantly increases the accuracy of influence functions for 
-                high-dimensional logistic regressions while maintaining the same additive structure and with only a negligible computational overhead.
+                <p><strong>Influence functions.</strong> IF is based on taking a first-order approximation to the effect of downweighting a set of samples and extrapolating to the case of fully removing these samples:</p>
+                <div class="math-display"><i>θ̂</i><sub>T</sub><sup>IF</sup> = <i>θ̂</i> + <i>H</i><sup>−1</sup>∑<sub>i∈T</sub><i>g</i><sub>i</sub>.</div>
+                <p>Here <i>H</i> is the Hessian of the loss and <i>g</i><sub>i</sub> is the gradient of the <i>i</i>th sample, both evaluated at <i>θ̂</i>. IF is additive: the effect of removing a set of samples is the sum of the effects of removing each sample individually, and it has relatively low query complexity since only a single Hessian inversion is needed.</p>
+                <p><strong>Single Newton step.</strong> NS is based on taking a single Newton step of the new loss function:</p>
+                <div class="math-display"><i>θ̂</i><sub>T</sub><sup>NS</sup> = <i>θ̂</i> + <i>H</i><sub>T</sub><sup>−1</sup>∑<sub>i∈T</sub><i>g</i><sub>i</sub>.</div>
+                <p>The only difference is that NS takes the Hessian <i>H</i><sub>T</sub> of the new loss. This seemingly minor detail loses us the additivity of IF and comes at a significant cost to query complexity, but it also makes the predictions of NS much more accurate in practice.</p>
               </div>
             </template>
 
-            <!-- Paper 3 -->
             <h4 class="paper-heading">
-              <a id="paper3_newton-toggleButton"
-                 href="#"
-                 class="toggle-link"
-                 onclick="return toggleText('paper3_newton')"
-                 opentext="▼ An Analysis of NS Data Attribution (Work in Progress)"
-                 closedtext="▶ An Analysis of NS Data Attribution (Work in Progress)">
-                 <span class="toggle-label">▶ An Analysis of NS Data Attribution (Work in Progress)</span>
+              <a id="paper1_rif-toggleButton" href="#" class="toggle-link" onclick="return toggleText('paper1_rif')" opentext="▼ Rescaled Influence Functions: Accurate Data Attribution in High Dimension (NeurIPS 2025)" closedtext="▶ Rescaled Influence Functions: Accurate Data Attribution in High Dimension (NeurIPS 2025)">
+                <span class="toggle-label">▶ Rescaled Influence Functions: Accurate Data Attribution in High Dimension (NeurIPS 2025)</span>
               </a>
             </h4>
-
-
-            <div id="paper3_newton-textArea"></div>
-
-            <template id="paper3_newton-full">
+            <div id="paper1_rif-textArea"></div>
+            <template id="paper1_rif-full">
               <div class="pub-content">
-                Another empirical observation in <a href="https://arxiv.org/abs/1905.13289" target="_blank" rel="noopener noreferrer">Koh et al.</a>'s paper 
-                is that the "Newton Step" (NS) data attribution (an approximation that uses an NS update to estimate the effect of removing a sample) 
-                often works much better than influence functions. We replicated this result in our RIF paper, and were even able to produce informative 
-                bounds on the difference between our RIF estimate and the NS. <br>
-                The key problem here is that while we know empirically that NS data attribution works well and that bounding the difference between the 
-                IF/RIF and NS estimates is relatively easy, we do not know of any "good" theoretical guarantees for the accuracy of the NS method itself.<br>
-                Concretely, if we take existing analyses and plug in the ground-truth values of their parameters, the resulting bounds are vacuous. 
-                This happens because most analyses rely on a strong convexity assumption, which does not hold for typical logistic regressions.<br>
-                In this work in progress (which has been two weeks away from completion for about 9 months now) we introduce a new analytic tool 
-                that allows us to bound the estimation error of the NS data attribution, 
-                without this strong convexity assumption, yielding much more informative bounds than were previously known. 
+                <p>Influence functions are fast and additive, but they often underestimate the effect of removing training samples -- especially in high-dimensional settings. We introduce <em>Rescaled Influence Functions (RIF)</em>, a drop-in replacement that incorporates the change in the Hessian caused by removing each individual sample. RIF preserves the additive structure of IF and, for generalized linear models, can be computed with negligible overhead. Across vision, language, and audio datasets, RIF substantially improves prediction accuracy, nearly matching the accuracy of the more expensive Newton-step approximation.</p>
+                <img src="assets/cat-vs-dog-train-loss.svg" alt="Predicted versus actual increase in training loss after removing subsets of the Cat-vs-Dog training data" class="project-figure square-figure">
+                <p class="figure-caption"><strong>Predicted vs. actual data-attribution effects on training loss.</strong> Each point represents the effect of removing a subset of the training data; the horizontal axis is the predicted increase in train-set loss and the vertical axis is the actual increase after retraining. Points close to the <i>y = x</i> line have good predictive value. IF is clearly positively correlated with the actual effect, but badly misses its scale. NS is much more accurate, while RIF nearly matches NS at negligible overhead to IF.</p>
+              </div>
+            </template>
+
+            <h4 class="paper-heading">
+              <a id="paper2_newton-toggleButton" href="#" class="toggle-link" onclick="return toggleText('paper2_newton')" opentext="▼ On the Accuracy of Newton Step and Influence Function Data Attributions (ICML 2026, <strong>Spotlight</strong>)" closedtext="▶ On the Accuracy of Newton Step and Influence Function Data Attributions (ICML 2026, <strong>Spotlight</strong>)">
+                <span class="toggle-label">▶ On the Accuracy of Newton Step and Influence Function Data Attributions (ICML 2026, <strong>Spotlight</strong>)</span>
+              </a>
+            </h4>
+            <div id="paper2_newton-textArea"></div>
+            <template id="paper2_newton-full">
+              <div class="pub-content">
+                <p>
+                Now that we have seen empirically that NS is more accurate than IF, this leaves the question: <em>why is NS more accurate?</em> Previous analyses of the accuracy of NS relied on global convexity conditions that often do not hold in practice, making it hard to derive concrete error bars on this approximation. So beyond the scientific goal of explaining our experimental observation, we wish to derive error bars that can be used in down-stream applications like unlearning.
+               </p>
+               <p>
+                We give the first analysis of the accuracy of NS that does not rely on global strong convexity. Instead, we show that it is enough for the loss to be well-behaved only near the first Newton step. For logistic regression, we give the first asymptotically tight bound on the NS error and the first theoretical explanation for the observed accuracy of NS.</p>
+                <img src="assets/proof-diagram.svg" alt="Vector field and ellipsoids illustrating the proof of the Newton step accuracy result" class="project-figure square-figure">
+                <p class="figure-caption"><strong>Proof idea for the Newton-step error bound.</strong> Lipschitzness of the Hessian along the first Newton step gives a concrete bound on the gradient at the Newton-step point. The remaining challenge is to turn a bound on the gradient norm into a bound on the distance to a minimizer without assuming global convexity. The diagram illustrates how we do this: we show that in the outer ring, the loss-gradient vector field points inward toward the Newton step, so a minimizer cannot lie in that ring and must lie in the smaller inner region.</p>
               </div>
             </template>
           </div>
+        </section>
 
-        <!-- <h3 id="qesem">Quantum Error Suppression and Error Mitigation (QESEM)</h3>
-          <div id="qesem-textArea"></div>
-          <a id="qesem-toggleButton"
-             class="toggle-link"
-             href="#"
-             onclick="return toggleText('qesem')">
-            See More
-          </a>
-          <template id="qesem-full">
-          </template>
-        </section> -->
+        <section class="pub">
+          <h3 id="private_linear_regression">Private Linear Regression</h3>
+          <div class="pub-content">
 
-        <!-- Asynchronous Channels -->
+            <p>As our lives become more entwined with increasingly complex statistical models, the goal of protecting our privacy becomes ever more important. However, despite decades of research we still do not have good tools to preserve the privacy of individuals when training even the most basic of models. Motivated by this, we study the fundamental problem of private linear regression:</p>
+
+            <div class="question-box">
+              <p><em>How can we release a useful regression model trained on sensitive data while protecting every individual represented in the dataset?</em></p>
+            </div>
+
+
+            <h4 class="paper-heading">
+              <a id="private_background-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('private_background')"
+                 opentext="▼ Background"
+                 closedtext="▶ Background">
+                 <span class="toggle-label">▶ Background</span>
+              </a>
+            </h4>
+            <div id="private_background-textArea"></div>
+            <template id="private_background-full">
+              <div class="pub-content">
+                <p><strong>Differential privacy (DP)</strong>, introduced by <a href="https://www.microsoft.com/en-us/research/publication/our-data-ourselves-privacy-via-distributed-noise-generation/" target="_blank" rel="noopener noreferrer">Dwork, Kenthapadi, McSherry, Mironov, and Naor</a> in 2006, has emerged as the gold standard for privacy. However, despite nearly two decades of work, the best private mechanisms for even the simplest learning tasks such as mean estimation or linear regression lag significantly behind their non-private counterparts.</p>
+
+                <p>Intuitively, for a mechanism (i.e., learning algorithm) <i>ℳ</i> to be <i>(ε,δ)</i>-private, it would need to satisfy that with probability <i>1−δ</i>, it reveals at most <i>&approx; &epsilon;</i> bits of information about any individual training point. If our learning algorithm is robust — if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample. In fact, this relationship cuts both ways and robustness is also a requisite for privacy.</p>
+
+                <img src="assets/differential-privacy.svg" alt="Illustration of differential privacy: changing one person's data changes the dataset, while the resulting output distributions remain close" class="project-figure">
+
+
+                <div class="problem-statement">
+                  <p><strong>Informal.</strong> A mechanism <i>𝒨</i> is <i>(ε,δ)</i>-private <i>⇒</i> <i>𝒨</i> is robust to <i>k ≈ log(δ<sup>−1</sup>) / ε</i> adversarial sample changes.</p>
+                </div>
+              </div>
+            </template>
+
+            <h4 class="paper-heading">
+              <a id="private_colt-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('private_colt')"
+                 opentext="▼ Private Linear Regression via a Down-Sensitivity to Privacy Reduction (COLT 2026)"
+                 closedtext="▶ Private Linear Regression via a Down-Sensitivity to Privacy Reduction (COLT 2026)">
+                 <span class="toggle-label">▶ Private Linear Regression via a Down-Sensitivity to Privacy Reduction (COLT 2026)</span>
+              </a>
+            </h4>
+            <div id="private_colt-textArea"></div>
+            <template id="private_colt-full">
+              <div class="pub-content">
+                <p>Unfortunately, OLS is not robust to even a single adversarial change, since an adversary can add an extreme outlier that completely rewrites the optimal linear model. <a href="https://arxiv.org/abs/2301.13273" target="_blank" rel="noopener noreferrer">Liu, Jain, Kong, Oh, and Suggala 2023</a> propose using a private variant of SGD, where large gradients are clipped and noise is added at every epoch, but this comes at a significant cost to accuracy if the data is not isotropic. <a href="https://arxiv.org/abs/2404.15409" target="_blank" rel="noopener noreferrer">Brown, Hayase, Hopkins, Kong, Liu, Oh, Perdomo, and Smith 2024</a> improve upon this with a clipping strategy that adapts to the geometry of the data, but then need to ensure that private information is not leaked through the clipping process itself, requiring a significant sample overhead even for mild privacy parameters. Finally, <a href="https://arxiv.org/abs/2503.24321" target="_blank" rel="noopener noreferrer">Anderson, Bakshi, Majid, and Tiegel 2025</a> utilize the Sum-of-Squares based robust regression of <a href="https://arxiv.org/abs/2007.01394" target="_blank" rel="noopener noreferrer">Bakshi and Prasad 2021</a>, but this comes at both a significant computational overhead and a sample complexity that is quadratic in the dimension.</p>
+
+                <p>Our main contribution is showing that a much milder notion of robustness suffices to construct a private estimator:</p>
+
+                <div class="problem-statement">
+                  <p><strong>Theorem 1 (Informal).</strong> For any learning algorithm <i>𝒜</i>, if we can efficiently test the robustness of <i>𝒜</i> to the <em>removal</em> of samples from its training set, we can privatize <i>𝒜</i>.</p>
+                </div>
+
+                <p>This yields the first efficient private regression algorithm whose sample complexity is linear in the dimension and the privacy parameters, and does not scale with the condition number of the features.</p>
+
+                <img src="assets/sta-diagram.svg" alt="Illustration of the Subsample-Test-Aggregate algorithm" class="project-figure square-figure">
+                <p class="figure-caption"><strong>Subsample–Test–Aggregate.</strong> Starting from the original corrupted dataset, the algorithm draws small random subsamples, tests each subsample for outliers, and aggregates only the estimates from subsamples that pass the test. Input inliers are shown in black and outliers in red; failed subsamples are greyed out and crossed out, white circles denote the empirical means of accepted subsamples, and the black star denotes the final aggregate. In STA, we also add noise to the estimator before release; we omit that step here for simplicity.</p>
+              </div>
+            </template>
+
+            <h4 class="paper-heading">
+              <a id="private_iclr-toggleButton"
+                 href="#"
+                 class="toggle-link"
+                 onclick="return toggleText('private_iclr')"
+                 opentext="▼ Robustness Auditing for Linear Regression: To Singularity and Beyond (ICLR 2025)"
+                 closedtext="▶ Robustness Auditing for Linear Regression: To Singularity and Beyond (ICLR 2025)">
+                 <span class="toggle-label">▶ Robustness Auditing for Linear Regression: To Singularity and Beyond (ICLR 2025)</span>
+              </a>
+            </h4>
+            <div id="private_iclr-textArea"></div>
+            <template id="private_iclr-full">
+              <div class="pub-content">
+                <p>To enable our approach to private regression we still need some method of efficiently certifying whether OLS is robust to removing a small number of samples. Previous approaches based only on leverages and residuals (such as <a href="https://jstor.org/stable/1267500" target="_blank" rel="noopener noreferrer">Allen 1974</a>) and Sum-of-Squares methods (such as <a href="https://arxiv.org/abs/2307.16315" target="_blank" rel="noopener noreferrer">Freund and Hopkins 2023</a>) yield sufficiently strong bounds only when the number of samples is much higher than the dimension of the data. We show that the relatively simple addition of "cross-leverages" suffices to prove substantially stronger robustness guarantees than the traditional checks of just leverages and residuals.
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- Error Correcting Codes for Asynchronous Channels (temporarily hidden; outdated)
         <section class="pub">
           <h3 id="bdc_capacity">Error Correcting Codes for Asynchronous Channels</h3>
           <div class="pub-content">
@@ -256,23 +292,37 @@
        
 
 
+        -->
+
         <h2 id="publications">Publications & Preprints</h2>
 
-            <p id="QESEM_paper"><strong>Reliable high-accuracy error mitigation for utility-scale quantum circuits</strong><br>
-            Dorit Aharonov, Ori Alberton, Itai Arad, Yosi Atia, Eyal Bairey, Matan Ben Dov, Asaf Berkovitch, Zvika Brakerski, Itsik Cohen, Eran Fuchs, Omri Golan, Or Golan, Barak D. Gur, Ilya Gurwich, Avieli Haber, Rotem Haber, Dorri Halbertal, Yaron Itkin, Barak A. Katzir, Oded Kenneth, Shlomi Kotler, Roei Levi, Eyal Leviatan, Yotam Y. Lifshitz, Adi Ludmer, Shlomi Matityahu, Ron Aharon Melcer, Adiel Meyer, Omrie Ovdat, Aviad Panahi, Gil Ron, <b>Ittai Rubinstein</b>, Gili Schul, Tali Shnaider, Maor Shutman, Asif Sinay, Tasneem Watad, Assaf Zubida, Netanel H. Lindner
-            preprint<br>
-            <a href="https://arxiv.org/abs/2508.10997" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://thequantuminsider.com/2024/09/16/qedma-next-generation-quantum-error-mitigation-software-available-as-an-ibm-qiskit-function/" target="_blank" rel="noopener noreferrer">[media]</a></p>
+            <p><strong>Private Linear Regression via a Down-Sensitivity to Privacy Reduction</strong><br>
+            <b>Ittai Rubinstein</b>, Chris Ge, Samuel Hopkins<br>
+            COLT 2026<br>
+            <a href="https://proceedings.mlr.press/v336/rubinstein26a.html" target="_blank" rel="noopener noreferrer">[PMLR]</a></p></p>
 
+            
+
+            <p><strong>On the Accuracy of Newton Step and Influence Function Data Attributions</strong><br>
+            <b>Ittai Rubinstein</b>, Sam Hopkins<br>
+            ICML 2026, <b>Spotlight</b><br>
+            <a href="https://arxiv.org/abs/2512.12572" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
             <p id="RIF_paper"><strong>Rescaled Influence Functions: Accurate Data Attribution in High Dimension</strong><br>
             <b>Ittai Rubinstein</b>, Sam Hopkins<br>
-            To appear in NeurIPS 2025<br>
+            NeurIPS 2025<br>
             <a href="https://arxiv.org/abs/2506.06656" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://github.com/ittai-rubinstein/rescaled-influence-functions" target="_blank" rel="noopener noreferrer">[github]</a></p>
 
             <p id="ACRE_paper"><strong>Robustness Auditing for Linear Regression: To Singularity and Beyond</strong><br>
             <b>Ittai Rubinstein</b>, Sam Hopkins<br>
             ICLR 2025<br>
             <a href="https://arxiv.org/abs/2410.07916" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://github.com/ittai-rubinstein/ols_robustness" target="_blank" rel="noopener noreferrer">[github]</a></p>
+
+            <p id="QESEM_paper"><strong>Reliable High-Accuracy Error Mitigation for Utility-Scale Quantum Circuits</strong><br>
+            Dorit Aharonov, Ori Alberton, Itai Arad, Yosi Atia, Eyal Bairey, Matan Ben Dov, Asaf Berkovitch, Zvika Brakerski, Itsik Cohen, Eran Fuchs, Omri Golan, Or Golan, Barak D. Gur, Ilya Gurwich, Avieli Haber, Rotem Haber, Dorri Halbertal, Yaron Itkin, Barak A. Katzir, Oded Kenneth, Shlomi Kotler, Roei Levi, Eyal Leviatan, Yotam Y. Lifshitz, Adi Ludmer, Shlomi Matityahu, Ron Aharon Melcer, Adiel Meyer, Omrie Ovdat, Aviad Panahi, Gil Ron, <b>Ittai Rubinstein</b>, Gili Schul, Tali Shnaider, Maor Shutman, Asif Sinay, Tasneem Watad, Assaf Zubida, Netanel H. Lindner<br>
+            Preprint<br>
+            <a href="https://arxiv.org/abs/2508.10997" target="_blank" rel="noopener noreferrer">[arxiv]</a> | <a href="https://thequantuminsider.com/2024/09/16/qedma-next-generation-quantum-error-mitigation-software-available-as-an-ibm-qiskit-function/" target="_blank" rel="noopener noreferrer">[media]</a></p>
+
 
             <p><strong>The Quasi-Probability Method and Applications for Trace Reconstruction</strong><br>
             <b>Ittai Rubinstein</b><br>
@@ -282,7 +332,7 @@
             <p><strong>Improved Upper and Lower Bounds on the Capacity of the Binary Deletion Channel</strong><br>
             <b>Ittai Rubinstein</b>, Roni Con<br> 
             ISIT 2023<br>
-            <a href="https://arxiv.org/abs/2305.07156" target="_blank" rel="noopener noreferrer">[arxiv]</a>
+            <a href="https://arxiv.org/abs/2305.07156" target="_blank" rel="noopener noreferrer">[arxiv]</a></p>
 
 
             <p><strong>Average-Case to (shifted) Worst-Case Reduction for the Trace Reconstruction Problem</strong><br>
@@ -318,7 +368,7 @@
         <h2 id="awards">Honors and Awards</h2>
 
         <ul>
-          <li>Mathworks EECS Fellowship 2025. </li>
+          <li>MathWorks EECS Fellowship 2025. </li>
           <li>Graduated summa cum laude and tied for top of my class at Tel Aviv University.</li>
           <li>Graduated summa cum laude from the Technion (plus an unofficial record of most credits taken in one semester).</li>
           <li>Silver Medal, International Physics Olympiad.</li>

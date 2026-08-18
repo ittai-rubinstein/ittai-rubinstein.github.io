@@ -7,11 +7,11 @@ function toggleText(key) {
   const full    = document.getElementById(`${key}-full`);
   const partial = document.getElementById(`${key}-partial`);
 
+  if (!area || !button || !full) return false;
+
   // Read attributes with defaults
   const openText   = button.getAttribute("opentext")   || "Show Less";
   const closedText = button.getAttribute("closedtext") || "Show More";
-
-  if (!area || !button || !full) return false;
 
   // Ensure there's a label span we can safely update without affecting <a> styles
   let label = button.querySelector(".toggle-label");
@@ -28,7 +28,7 @@ function toggleText(key) {
   if (status === "less") {
     area.innerHTML = "";
     area.appendChild(full.content.cloneNode(true));
-    label.textContent = openText;   // ✅ safe assignment
+    label.innerHTML = openText;   // ✅ safe assignment
     __toggleStatus[key] = "more";
     button.setAttribute("aria-expanded", "true");
   } else {
@@ -36,7 +36,7 @@ function toggleText(key) {
     if (partial) {
       area.appendChild(partial.content.cloneNode(true));
     }
-    label.textContent = closedText; // ✅ safe assignment
+    label.innerHTML = closedText; // ✅ safe assignment
     __toggleStatus[key] = "less";
     button.setAttribute("aria-expanded", "false");
   }
@@ -46,20 +46,6 @@ function toggleText(key) {
 
   return false; // prevent link navigation
 }
-
-// When the page loads, insert all partial texts
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("template[id$='-partial']").forEach(tpl => {
-    const key  = tpl.id.replace("-partial", "");
-    const area = document.getElementById(`${key}-textArea`);
-    if (area) {
-      area.innerHTML = "";
-      area.appendChild(tpl.content.cloneNode(true));
-    }
-  });
-});
-
-
 
 // When the page loads, insert all partial texts
 document.addEventListener("DOMContentLoaded", () => {
