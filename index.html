@@ -205,10 +205,9 @@
               <div class="pub-content">
                 <p><strong>Differential privacy (DP)</strong>, introduced by <a href="https://www.microsoft.com/en-us/research/publication/our-data-ourselves-privacy-via-distributed-noise-generation/" target="_blank" rel="noopener noreferrer">Dwork, Kenthapadi, McSherry, Mironov, and Naor</a> in 2006, has emerged as the gold standard for privacy. However, despite nearly two decades of work, the best private mechanisms for even the simplest learning tasks such as mean estimation or linear regression lag significantly behind their non-private counterparts.</p>
 
-                <p>Intuitively, for a mechanism (i.e., learning algorithm) <i>ℳ</i> to be <i>(ε,δ)</i>-private, it would need to satisfy that with probability <i>1−δ</i>, it reveals at most <i>&approx; &epsilon;</i> bits of information about any individual training point. If our learning algorithm is robust — if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample. In fact, this relationship cuts both ways and robustness is also a requisite for privacy.</p>
-
                 <img src="assets/differential-privacy.svg" alt="Illustration of differential privacy: changing one person's data changes the dataset, while the resulting output distributions remain close" class="project-figure">
 
+                <p>Intuitively, for a mechanism (i.e., learning algorithm) <i>ℳ</i> to be <i>(ε,δ)</i>-private, it would need to satisfy that with probability <i>1−δ</i>, it reveals at most <i>&approx; &epsilon;</i> bits of information about any individual training point. If our learning algorithm is robust — if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample. In fact, this relationship cuts both ways and robustness is also a requisite for privacy.</p>
 
                 <div class="problem-statement">
                   <p><strong>Informal.</strong> A mechanism <i>𝒨</i> is <i>(ε,δ)</i>-private <i>⇒</i> <i>𝒨</i> is robust to <i>k ≈ log(δ<sup>−1</sup>) / ε</i> adversarial sample changes.</p>
