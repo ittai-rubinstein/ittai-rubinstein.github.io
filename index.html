@@ -210,7 +210,7 @@
                 <p>Roughly speaking, this privacy guarantee is akin to saying that with high probability, the learning algorithm (or "mechanism" in the privacy literature) <i>ℳ</i> reveals only a limited amount of information about each individual sample in the train-set. If our learning algorithm is robust — i.e., if no single sample can affect the model too much — then we can make it private by adding enough noise to mask the effect of each individual sample.</p>
 
                 <div class="problem-statement">
-                  <p><strong>Theorem (Gaussian Mechanism):</strong> If the learning algorithm <i>𝒜 : 𝒳<sup>⋆</sup> → ℝ<sup>d</sup></i> is robust to changing any single sample (<i>‖𝒜(X) − 𝒜(X′)‖ &lt; 1</i>), then the mechanism <i>𝒨(X) := 𝒜(X) + 𝒩(0, log(O(δ<sup>−1</sup>)) / ε)</i> that adds Gaussian noise to the output of <i>𝒜</i> is <i>(ε,δ)</i>-private.</p>
+                  <p><strong>Theorem (Gaussian Mechanism):</strong> If the learning algorithm <i>𝒜 : 𝒳<sup>⋆</sup> → ℝ<sup>d</sup></i> is robust to changing any single sample (<i>‖𝒜(X) − 𝒜(X′)‖ &lt; 1</i> for any neighboring datasets <i>X, X'</i>), then the mechanism <i>𝒨(X) := 𝒜(X) + 𝒩(0, 2log(O(δ<sup>−1</sup>)) / ε)</i> that adds Gaussian noise to the output of <i>𝒜</i> is <i>(ε,δ)</i>-private.</p>
                 </div>
             </template>
 
