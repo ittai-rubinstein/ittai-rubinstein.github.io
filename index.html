@@ -235,7 +235,7 @@
                   <p><strong>Theorem 1 (Informal).</strong> For any learning algorithm <i>𝒜</i>, if we can efficiently test the robustness of <i>𝒜</i> to the <em>removal</em> of samples from its training set, we can privatize <i>𝒜</i>.</p>
                 </div>
 
-                <p>This yields the first efficient private regression algorithm whose sample complexity is linear in the dimension and the privacy parameters, and does not scale with the condition number of the features.</p>
+                <p>As we will see in the next segment, it turns out that there is a relatively simple way of testing the robustness of a regression to sample removals. Using this, we derive the first efficient private regression algorithm whose sample complexity is linear in the dimension and the privacy parameters, and does not scale with the condition number of the features.</p>
 
                 <img src="assets/sta-diagram.svg" alt="Illustration of the Subsample-Test-Aggregate algorithm" class="project-figure square-figure">
                 <p class="figure-caption"><strong>Subsample–Test–Aggregate.</strong> Starting from the original corrupted dataset, the algorithm draws small random subsamples, tests each subsample for outliers, and aggregates only the estimates from subsamples that pass the test. Input inliers are shown in black and outliers in red; failed subsamples are greyed out and crossed out, white circles denote the empirical means of accepted subsamples, and the black star denotes the final aggregate. In STA, we also add noise to the estimator before release; we omit that step here for simplicity.</p>
